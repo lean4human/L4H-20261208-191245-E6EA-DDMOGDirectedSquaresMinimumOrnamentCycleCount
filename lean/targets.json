@@ -24,6 +24,30 @@
           "value": "确定每个正连接点个数所需的最少有向四环个数，并给出饰图能接到指定标号基图上的确切基图阶数门槛。"
         }
       },
+      "review": {
+        "boundary_cases": "At p = 0 or n = 0 there can be no positive number of attachment vertices. The threshold includes p = n = s. An ornament weight of zero adds no cross arc against the positive base labels.",
+        "correspondence": {
+          "conclusion": "The first conjunct states that s is attained and is a lower bound for every feasible count. The second states the exact feasibility criterion p ≥ s and card V ≥ s on the given base.",
+          "correspondence": "Index the disjoint directed squares by Fin p and their cyclic positions by Fin 4. The sum type preserves the disjoint parts. The sign equations determine the required cross arcs, and the filtered cardinality implements exactly the attachment-node definition. Conversely these data reconstruct a source ornament with the same labeling and arcs.",
+          "definitions": "Definitions 1.1–1.2 and 1.4–1.5 specify finite oriented graphs, signed neighbor sums, consecutive DDM labelings, the unshifted weighted sum, and the distinct base attachment vertices.",
+          "hypotheses": "The first conjunct ranges over positive s, with some finite oriented labeled DDM base for feasibility. The second keeps every specified finite oriented DDM base and its original labeling fixed, and ranges over all p.",
+          "reviewer": "site-review-Sv9QyIhmcziACBoF33GIozhFOl5aCzq6TTOVnt5EIxo",
+          "scope": "All positive s at L = 4 in Question 1.9, with a strengthened exact criterion on an already specified base. The same-paper Question 1.10 fixes p and s and varies L. The source version has constructions for particular s and leaves the uniform square-count result open.",
+          "source_statement": "Question 1.9, §1.2, p. 4 of arXiv:2611.10196v1 asks what the minimal p is for an s-node ornament of p directed L-cycles with L ≥ 3 and s ≥ 1. The frozen proposition specializes L to 4."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679 under Lean 4.35.0. For the complete formal answer, the fixed TrureTuring square_ornaments_and_diagonal declaration supplies the global equivalence and the fixed-base square equivalence.",
+        "domains": "The base has a finite vertex type, natural order and asymmetric arc relation. Integer labels and weights keep the incoming-minus-outgoing signs. The source positive domain for s is encoded by 0 < s.",
+        "evidence": {
+          "audit_sha256": "670d064811e44e0b999ad6df1c5a0a5a62de61f9dec3f5f0b9b9a35d054a594b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf4c677f8ceb5d6496d5f0ff991450d8b4fd8357f2c723dde3c94fabf0ad4cf6"
+        },
+        "nonvacuity": "On an edgeless one-vertex base with label 1, the directed square in cyclic order (4, 2, 5, 3) has weights (+1, −1, −1, +1) and equal sign sums of 7 at site 1. The cited proof constructs witnesses for every positive s, and rules out all smaller counts.",
+        "preparer": "site-publication-c1427233e7aafe3929b37f2de01098fdd43f6e4b",
+        "reviewer": "site-review-Sv9QyIhmcziACBoF33GIozhFOl5aCzq6TTOVnt5EIxo",
+        "source_sha256": "03a963b3eb928062fdd856cf05ade4a37be0a0f13db0e65a3b94dea69e928632",
+        "target_digest": "683bb9a12169fae9d484b5d5f1266f143e1d5f7f89c7201ad7dba26cc8159004"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "c1427233e7aafe3929b37f2de01098fdd43f6e4b",
         "sha256": "03a963b3eb928062fdd856cf05ade4a37be0a0f13db0e65a3b94dea69e928632"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "683bb9a12169fae9d484b5d5f1266f143e1d5f7f89c7201ad7dba26cc8159004"
     }
   }
