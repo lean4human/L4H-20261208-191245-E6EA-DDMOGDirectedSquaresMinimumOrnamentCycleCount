@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-191245-E6EA-DDMOGDirectedSquaresMinimumOrnamentCycleCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix $L=4$. For each integer $s\\ge 1$, let $p\\overrightarrow{C_4}$ denote the disjoint union of $p$ directed four-cycles. Call $p$ feasible if this union is an ornament attachable to some finite difference distance magic oriented base at exactly $s$ distinct base vertices by the unshifted weighted sum.\n\nProve that the least feasible count is $p=s$. On each given base of order $n$ with its specified difference distance magic labeling, prove that the union is attachable at exactly $s$ distinct base vertices precisely when $p\\ge s$ and $n\\ge s$.",
+          "title": "Minimum number of directed four-cycles in an ornament (Question 1.9, L = 4)",
+          "value": "Determines how many directed four-cycles are needed for every positive attachment count. The criterion also gives the exact order threshold for a given labeled base."
+        },
+        "zh": {
+          "statement": "固定 $L=4$。对每个整数 $s\\ge 1$，令 $p\\overrightarrow{C_4}$ 为 $p$ 个有向四环的不交并。若这个不交并可通过无平移加权和作为饰图接到某个有限差分距离魔术有向基图上，且恰有 $s$ 个不同的基图顶点作为连接点，则称 $p$ 可行。\n\n证明最小可行个数为 $p=s$。对任意给定的阶为 $n$ 的基图及其指定的差分距离魔术标号，证明这个不交并能恰接到 $s$ 个不同的基图顶点上，当且仅当 $p\\ge s$ 且 $n\\ge s$。",
+          "title": "饰图所需有向四环的最少个数（问题 1.9，L = 4）",
+          "value": "确定每个正连接点个数所需的最少有向四环个数，并给出饰图能接到指定标号基图上的确切基图阶数门槛。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, Question 1.9, page 4, with L = 4 and every s ≥ 1 under Definitions 1.4–1.5.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher give the one-attachment construction in Remark 2 and Corollary 2.6, two squares for two attachment vertices in Example 2.2, four squares for four attachment vertices in Corollary 2.9, and six squares for six attachment vertices in Proposition 2.7. The complete square-count result for all positive s, including the exact criterion on each given labeled base, is formalized by TrureTuring in square_ornaments_and_diagonal.",
+        "revision": "c1427233e7aafe3929b37f2de01098fdd43f6e4b",
+        "sha256": "03a963b3eb928062fdd856cf05ade4a37be0a0f13db0e65a3b94dea69e928632"
+      },
+      "state": "preparing",
+      "target_digest": "683bb9a12169fae9d484b5d5f1266f143e1d5f7f89c7201ad7dba26cc8159004"
+    }
+  }
 }
