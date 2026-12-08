@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At p = 0 the ornament is empty and cannot have s > 0 sites. The domain starts at s = 1.",
+      "clause": "positive-sites-and-four-cycles",
+      "conclusion": "Each copy has four vertices and four arcs. Components have no shared vertices or cross-component arcs before attachment.",
+      "definitions": "SquareOrnament.Positions p uses Fin p × Fin 4. The cyclic successor advances only the second coordinate modulo four.",
+      "dependencies": "Uses the finite product and Fin addition from Mathlib. This is the directed cyclic orientation in Question 1.9.",
+      "hypotheses": "The source requires directed cycles and a positive number of attachment vertices. The manuscript fixes L = 4.",
+      "nonvacuity": "All cycle counts have a representation, and both an attained positive count and excluded smaller counts occur in the frozen theorem.",
+      "quantifiers": "Every positive natural s is included. Counts p range over naturals in feasibility and leastness.",
+      "scope_and_credit": "The four authors propose the minimization question. Fixing L = 4 retains every positive s and forms the declared slice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty base the labeling condition is vacuous and admits k = 0. A positive number of sites still excludes that order.",
+      "clause": "finite-oriented-labeled-base",
+      "conclusion": "The common weight is zero for a nonempty graph because summing g(v) times the weight of v cancels once per arc, and the sum of labels is positive.",
+      "definitions": "Std.Asymm excludes both loops and opposite arcs. SquareOrnament.weight subtracts the outgoing-neighbor label sum from the incoming-neighbor label sum.",
+      "dependencies": "Definitions 1.1–1.2, pp. 1–2. The use of a natural-valued common constant includes the forced value zero.",
+      "hypotheses": "The base carries a DDM labeling. The manuscript permits isolated vertices and does not impose connectivity.",
+      "nonvacuity": "The edgeless base of every positive order is oriented and has weight zero with its consecutive labeling.",
+      "quantifiers": "Feasible counts existentially quantify the base, its finite type and its labeling. The fixed-base criterion quantifies over every such given base and labeling.",
+      "scope_and_credit": "Definition 1.2 credits Altman et al. for the DDM notion. The source question is by Aceska, Lort, Ripperger and Wilcher.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When p = 0 the interval is empty. For p > 0 the block is nonempty and every label is above n.",
+      "clause": "single-consecutive-ornament-labeling",
+      "conclusion": "The base labels remain fixed. The ornament labels form one bijection across the whole disjoint union.",
+      "definitions": "The interval is n+1 through n+4p, because Fin p × Fin 4 has 4p elements. Sum.elim g h is the union labeling.",
+      "dependencies": "Uses the finite cardinality of the product, interval bijections and the piecewise labeling of Definition 1.5.",
+      "hypotheses": "The two vertex sets are disjoint by the sum type and their consecutive label intervals are disjoint.",
+      "nonvacuity": "At n = 1 and p = 1 a cyclic order of labels (4, 2, 5, 3) exhausts the four labels above the base.",
+      "quantifiers": "An ornament labeling h is existential for each proposed count and each given labeled base.",
+      "scope_and_credit": "This is the unchanged consecutive labeling convention of the paper and its earlier ornament definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero weight never matches a positive base label. On a directed square the two neighbors are distinct, so injectivity of h already rules out a zero internal weight.",
+      "clause": "unshifted-signed-cross-arcs",
+      "conclusion": "The piecewise digraph realizes the unshifted weighted sum, retains both internal arc sets and is required to be oriented and DDM with the combined labeling.",
+      "definitions": "For weight +a the ornament vertex sends an arc to base label a. For −a it receives the arc from that base vertex. The target requires every nonzero magnitude to occur as a base label.",
+      "dependencies": "Definitions 1.1, 1.4–1.5 and the class balance in Theorem 1.7. The formal target checks DDM directly.",
+      "hypotheses": "Consecutive positive base labels ensure the matching base vertex is unique and the signs cannot produce opposite arcs.",
+      "nonvacuity": "For a cyclic label order (4, 2, 5, 3), internal weights are (+1, −1, −1, +1). The four signed cross arcs cancel each internal weight at ornament vertices and give 7−7 at base label 1.",
+      "quantifiers": "The cross-arc rule applies to every ornament vertex and base vertex.",
+      "scope_and_credit": "The weighted sum and signed balance are credited to the earlier work cited as [1] in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n < s, a filter on n base vertices cannot have size s. If p = 0, the condition is impossible for positive s.",
+      "clause": "exact-distinct-attachment-vertices",
+      "conclusion": "The cardinality counts a base vertex once even if it meets several cross arcs. It equals the number of occupied nonzero magnitudes.",
+      "definitions": "attachmentNodes filters the finite base vertex set by existence of an incident cross arc in either direction.",
+      "dependencies": "Definition 1.5 is encoded by a finite filter and the piecewise join.",
+      "hypotheses": "The base labels are positive and injective, and every nonzero magnitude has a base vertex with that label.",
+      "nonvacuity": "The order-one base with the labels (4, 2, 5, 3) on the ornament has four cross arcs but a single attachment vertex.",
+      "quantifiers": "The equality holds for the one ornament labeling chosen by each feasibility witness.",
+      "scope_and_credit": "s means the number of distinct base attachment vertices throughout Question 1.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound excludes p = 0 and all positive counts below s. The attained endpoint is p = s.",
+      "clause": "attainment-and-lower-bound",
+      "conclusion": "The theorem provides the explicit minimum p = s through attainment and exclusion of every smaller p.",
+      "definitions": "IsLeast requires membership and a lower bound for every set member. The set membership predicate keeps the exact graph and label conditions.",
+      "dependencies": "TrureTuring b89bb4cfce96ac716857dc8d6ff588befbf65ffd, square_ornaments_and_diagonal, lines 295–300 and 319–329.",
+      "hypotheses": "Scope is every s ≥ 1, with common length four and the unshifted weighted sum.",
+      "nonvacuity": "The pinned proof builds an ornament at p = s on the edgeless base of order s. For the lower bound, opposite vertices reverse sign and balance plus injectivity force at least four vertices per active magnitude.",
+      "quantifiers": "For each positive s, membership uses some finite oriented DDM base. The lower bound covers every p with any such witness.",
+      "scope_and_credit": "The paper supplies the one-, two-, four- and six-site constructions in Remark 2, Corollary 2.6, Example 2.2, Corollary 2.9 and Proposition 2.7. The uniform sharp count follows from the cited TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed in either threshold and the cases p < s and n < s are both excluded. No connectedness premise is needed.",
+      "clause": "exact-fixed-base-criterion",
+      "conclusion": "Necessity comes from the cycle-count bound and the number of available base vertices. Sufficiency realizes the s magnitudes 1 through s on the fixed base. Additional rows balance at magnitude one.",
+      "definitions": "Attachable retains the specified arcs and labels. Fintype.card V is the order of the fixed base.",
+      "dependencies": "TrureTuring square_ornaments_and_diagonal, lines 301–304 and 308–317. The adapter uses the first fixed-base conjunct.",
+      "hypotheses": "Base orientation and DDM validity are explicit antecedents. Any base of order at least s has each label from 1 through s.",
+      "nonvacuity": "The pinned construction works at p = n = s and extends to larger p and n while retaining the original labeling on each given base.",
+      "quantifiers": "For every finite oriented base G with its specified DDM labeling g, and every count p, feasibility is equivalent to two inequalities.",
+      "scope_and_credit": "This strengthened feasibility statement resolves the square case of Question 1.9 on fixed bases. Question 1.10 minimizes a varying length at fixed cycle count and has its own record.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf4c677f8ceb5d6496d5f0ff991450d8b4fd8357f2c723dde3c94fabf0ad4cf6",
+  "repository": "lean4human/L4H-20261208-191245-E6EA-DDMOGDirectedSquaresMinimumOrnamentCycleCount",
+  "reviewer_operation": "site-review-Sv9QyIhmcziACBoF33GIozhFOl5aCzq6TTOVnt5EIxo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese manuscript inputs specify the same question at L = 4 and the same exact fixed-base criterion. The clauses account for the quantified domain, directed disjoint squares, base and ornament label blocks, signed cross arcs, the orientation and DDM checks, distinct attachment vertices, sharp leastness and the fixed-base equivalence. Definition 1.5 is reversible with the graph represented by a sum type. The source gives selected square constructions. The uniform leastness and fixed-base equivalence are established by the fixed TrureTuring theorem, with the distinct minimization of common cycle length in Question 1.10 kept outside this target.",
+  "source_digest": "03a963b3eb928062fdd856cf05ade4a37be0a0f13db0e65a3b94dea69e928632",
+  "target_id": "proposition"
+}
