@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix $L=4$. For each integer $s\\ge 1$, let $p\\overrightarrow{C_4}$ denote the disjoint union of $p$ directed four-cycles.",
+      "id": "positive-sites-and-four-cycles",
+      "lean_fragment": "abbrev SquareOrnament.Positions (p : ℕ) := Fin p × Fin 4\n\n/-- An arc goes to the cyclic successor in the same copy of the square. -/\ndef SquareOrnament.cycles (p : ℕ) : Digraph (SquareOrnament.Positions p) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The base $G$ is a finite oriented graph of order $n$ with a specified difference distance magic (DDM) labeling $g$ bijective onto $\\{1,\\ldots,n\\}$.",
+      "id": "finite-oriented-labeled-base",
+      "lean_fragment": "def SquareOrnament.IsDDMLabeling {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) : Prop :=\n  Set.BijOn g Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℕ, ∀ x : V, SquareOrnament.weight G g x = (k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The labeling $h$ of all cycle vertices is a single bijection onto $\\{n+1,\\ldots,n+4p\\}$.",
+      "id": "single-consecutive-ornament-labeling",
+      "lean_fragment": "    Set.BijOn h Set.univ\n      (Set.Icc ((Fintype.card V : ℤ) + 1)\n        ((Fintype.card V : ℤ) + Fintype.card (SquareOrnament.Positions p))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every nonzero magnitude is a base label. For $a>0$, weight $+a$ adds an arc from $x$ to the base vertex labeled $a$, and weight $-a$ adds an arc in the reverse direction. Weight zero adds no cross arc.",
+      "id": "unshifted-signed-cross-arcs",
+      "lean_fragment": "    | .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => SquareOrnament.weight H h x = -g v\n    | .inr x, .inl v => SquareOrnament.weight H h x = g v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly $s$ distinct vertices of the base are incident to cross arcs.",
+      "id": "exact-distinct-attachment-vertices",
+      "lean_fragment": "    (SquareOrnament.attachmentNodes G g H h).card = s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the least feasible count is $p=s$.",
+      "id": "attainment-and-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ s : ℕ, 0 < s →\n    IsLeast (SquareOrnament.feasibleCounts s) s ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On each given base of order $n$ with its specified difference distance magic labeling, prove that the union is attachable at exactly $s$ distinct base vertices precisely when $p\\ge s$ and $n\\ge s$.",
+      "id": "exact-fixed-base-criterion",
+      "lean_fragment": "∀ p : ℕ, SquareOrnament.Attachable G g s p ↔ s ≤ p ∧ s ≤ Fintype.card V)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1427233e7aafe3929b37f2de01098fdd43f6e4b",
+  "reading": {
+    "en": {
+      "contribution": "The least possible count is s for every positive s. On each specified labeled DDM base, the count p is feasible exactly when p and the base order are both at least s.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed Question 1.9 in arXiv:2611.10196v1. Their preprint supplies several explicit constructions. TrureTuring formalized the uniform square-count result and the exact criterion on each labeled base.",
+      "motivation": "Question 1.9 asks how many directed cycles are necessary to make an ornament with a prescribed number of attachment vertices. For squares the weight at the opposite vertex has the opposite sign.",
+      "statement": "Fix $L=4$. For each integer $s\\ge 1$, let $p\\overrightarrow{C_4}$ denote the disjoint union of $p$ directed four-cycles. Call $p$ feasible if this union is an ornament attachable to some finite difference distance magic oriented base at exactly $s$ distinct base vertices by the unshifted weighted sum.\n\nProve that the least feasible count is $p=s$. On each given base of order $n$ with its specified difference distance magic labeling, prove that the union is attachable at exactly $s$ distinct base vertices precisely when $p\\ge s$ and $n\\ge s$.",
+      "title": "Minimum number of directed four-cycles in an ornament (Question 1.9, L = 4)"
+    },
+    "zh": {
+      "contribution": "对任意正整数 s，最少需要 s 个有向四环。给定基图及其差分距离魔术标号后，恰接到 s 个基图顶点当且仅当环数和基图阶数均至少为 s。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 和 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.9，并给出若干具体构造。TrureTuring 形式化证明了普遍的最少四环个数及逐基图的可行性判据。",
+      "motivation": "问题 1.9 询问给定连接点个数时，构成饰图至少需要多少个有向环。对有向四环，相对顶点的内部权重符号相反。",
+      "statement": "固定 $L=4$。对每个整数 $s\\ge 1$，令 $p\\overrightarrow{C_4}$ 为 $p$ 个有向四环的不交并。若这个不交并可通过无平移加权和作为饰图接到某个有限差分距离魔术有向基图上，且恰有 $s$ 个不同的基图顶点作为连接点，则称 $p$ 可行。\n\n证明最小可行个数为 $p=s$。对任意给定的阶为 $n$ 的基图及其指定的差分距离魔术标号，证明这个不交并能恰接到 $s$ 个不同的基图顶点上，当且仅当 $p\\ge s$ 且 $n\\ge s$。",
+      "title": "饰图所需有向四环的最少个数（问题 1.9，L = 4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-191245-E6EA-DDMOGDirectedSquaresMinimumOrnamentCycleCount",
+  "review_scope": {
+    "boundary_cases": "At p = 0 or n = 0 there can be no positive number of attachment vertices. The threshold includes p = n = s. An ornament weight of zero adds no cross arc against the positive base labels.",
+    "correspondence": {
+      "conclusion": "The first conjunct states that s is attained and is a lower bound for every feasible count. The second states the exact feasibility criterion p ≥ s and card V ≥ s on the given base.",
+      "correspondence": "Index the disjoint directed squares by Fin p and their cyclic positions by Fin 4. The sum type preserves the disjoint parts. The sign equations determine the required cross arcs, and the filtered cardinality implements exactly the attachment-node definition. Conversely these data reconstruct a source ornament with the same labeling and arcs.",
+      "definitions": "Definitions 1.1–1.2 and 1.4–1.5 specify finite oriented graphs, signed neighbor sums, consecutive DDM labelings, the unshifted weighted sum, and the distinct base attachment vertices.",
+      "hypotheses": "The first conjunct ranges over positive s, with some finite oriented labeled DDM base for feasibility. The second keeps every specified finite oriented DDM base and its original labeling fixed, and ranges over all p.",
+      "reviewer": "site-review-Sv9QyIhmcziACBoF33GIozhFOl5aCzq6TTOVnt5EIxo",
+      "scope": "All positive s at L = 4 in Question 1.9, with a strengthened exact criterion on an already specified base. The same-paper Question 1.10 fixes p and s and varies L. The source version has constructions for particular s and leaves the uniform square-count result open.",
+      "source_statement": "Question 1.9, §1.2, p. 4 of arXiv:2611.10196v1 asks what the minimal p is for an s-node ornament of p directed L-cycles with L ≥ 3 and s ≥ 1. The frozen proposition specializes L to 4."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679 under Lean 4.35.0. For the complete formal answer, the fixed TrureTuring square_ornaments_and_diagonal declaration supplies the global equivalence and the fixed-base square equivalence.",
+    "domains": "The base has a finite vertex type, natural order and asymmetric arc relation. Integer labels and weights keep the incoming-minus-outgoing signs. The source positive domain for s is encoded by 0 < s.",
+    "nonvacuity": "On an edgeless one-vertex base with label 1, the directed square in cyclic order (4, 2, 5, 3) has weights (+1, −1, −1, +1) and equal sign sums of 7 at site 1. The cited proof constructs witnesses for every positive s, and rules out all smaller counts.",
+    "preparer": "site-publication-c1427233e7aafe3929b37f2de01098fdd43f6e4b",
+    "reviewer": "site-review-Sv9QyIhmcziACBoF33GIozhFOl5aCzq6TTOVnt5EIxo",
+    "source_sha256": "03a963b3eb928062fdd856cf05ade4a37be0a0f13db0e65a3b94dea69e928632",
+    "target_digest": "683bb9a12169fae9d484b5d5f1266f143e1d5f7f89c7201ad7dba26cc8159004"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, Question 1.9, page 4, with L = 4 and every s ≥ 1 under Definitions 1.4–1.5.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher give the one-attachment construction in Remark 2 and Corollary 2.6, two squares for two attachment vertices in Example 2.2, four squares for four attachment vertices in Corollary 2.9, and six squares for six attachment vertices in Proposition 2.7. The complete square-count result for all positive s, including the exact criterion on each given labeled base, is formalized by TrureTuring in square_ornaments_and_diagonal.",
+    "revision": "c1427233e7aafe3929b37f2de01098fdd43f6e4b",
+    "sha256": "03a963b3eb928062fdd856cf05ade4a37be0a0f13db0e65a3b94dea69e928632"
+  },
+  "source_digest": "03a963b3eb928062fdd856cf05ade4a37be0a0f13db0e65a3b94dea69e928632",
+  "sources": {
+    "README.md": {
+      "sha256": "03a963b3eb928062fdd856cf05ade4a37be0a0f13db0e65a3b94dea69e928632"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev SquareOrnament.Positions (p : ℕ) := Fin p × Fin 4\n\n/-- An arc goes to the cyclic successor in the same copy of the square. -/\ndef SquareOrnament.cycles (p : ℕ) : Digraph (SquareOrnament.Positions p) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩\n\nopen Classical in\n/-- The weight is the incoming label sum minus the outgoing label sum. -/\nnoncomputable def SquareOrnament.weight {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) (x : V) : ℤ :=\n  (∑ y, if y ∈ {y | G.Adj y x} then g y else 0) -\n    (∑ y, if y ∈ {y | G.Adj x y} then g y else 0)\n\ndef SquareOrnament.IsDDMLabeling {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) : Prop :=\n  Set.BijOn g Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℕ, ∀ x : V, SquareOrnament.weight G g x = (k : ℤ)\n\n/-- The weighted sum at shift zero, keeping both internal arc sets. -/\nnoncomputable def SquareOrnament.join {V W : Type} [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Digraph (V ⊕ W) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => SquareOrnament.weight H h x = -g v\n    | .inr x, .inl v => SquareOrnament.weight H h x = g v\n\nopen Classical in\n/-- The distinct base vertices incident to at least one cross arc. -/\nnoncomputable def SquareOrnament.attachmentNodes {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Finset V :=\n  Finset.univ.filter fun v => ∃ x,\n    (SquareOrnament.join G g H h).Adj (.inl v) (.inr x) ∨\n    (SquareOrnament.join G g H h).Adj (.inr x) (.inl v)\n\n/-- The ornament labels run from n + 1 through n + 4p, where n is the base order. -/\ndef SquareOrnament.Attachable {V : Type} [Fintype V] (G : Digraph V)\n    (g : V → ℤ) (s p : ℕ) : Prop :=\n  ∃ h : SquareOrnament.Positions p → ℤ,\n    let H := SquareOrnament.cycles p\n    Set.BijOn h Set.univ\n      (Set.Icc ((Fintype.card V : ℤ) + 1)\n        ((Fintype.card V : ℤ) + Fintype.card (SquareOrnament.Positions p))) ∧\n    (∀ x, SquareOrnament.weight H h x = 0 ∨ ∃ v, |SquareOrnament.weight H h x| = g v) ∧\n    Std.Asymm (SquareOrnament.join G g H h).Adj ∧\n    SquareOrnament.IsDDMLabeling (SquareOrnament.join G g H h) (Sum.elim g h) ∧\n    (SquareOrnament.attachmentNodes G g H h).card = s\n\ndef SquareOrnament.feasibleCounts (s : ℕ) : Set ℕ :=\n  {p | ∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ),\n    Std.Asymm G.Adj ∧ SquareOrnament.IsDDMLabeling G g ∧\n      SquareOrnament.Attachable G g s p}\n\n/-- Question 1.9 at length four, with the criterion for each given labeled base. -/\ndef wishpool_target_prop : Prop :=\n  ∀ s : ℕ, 0 < s →\n    IsLeast (SquareOrnament.feasibleCounts s) s ∧\n      (∀ {V : Type} [Fintype V] (G : Digraph V) (g : V → ℤ),\n        Std.Asymm G.Adj → SquareOrnament.IsDDMLabeling G g →\n          ∀ p : ℕ, SquareOrnament.Attachable G g s p ↔ s ≤ p ∧ s ≤ Fintype.card V)\n",
+    "state": "preparing",
+    "target_digest": "683bb9a12169fae9d484b5d5f1266f143e1d5f7f89c7201ad7dba26cc8159004"
+  },
+  "target_id": "proposition"
+}
